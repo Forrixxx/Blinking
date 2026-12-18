@@ -1,0 +1,41 @@
+// ==========================================
+// MADE BY FORRIXXX
+// ==========================================
+
+version "4.10"
+
+class BlinkingHandler : EventHandler
+{
+	int timer;
+	
+	override void WorldTick()
+	{
+		timer++;
+		
+		if (timer >= 185)
+		{
+			timer = 0;
+		}
+	}
+
+	override void RenderUnderlay(RenderEvent e)
+	{
+		if (timer >= 180)
+		{
+			TextureID blk = TexMan.CheckForTexture("BLACK", TexMan.Type_Any);
+		
+			if (blk.IsValid())
+			{
+				Screen.DrawTexture(blk, false, 0, 0, DTA_DestWidth, Screen.GetWidth(), DTA_DestHeight, Screen.GetHeight(), DTA_Alpha, 1.0);
+			}
+			else
+			{
+				Screen.Dim("00 00 00", 1.0, 0, 0, Screen.GetWidth(), Screen.GetHeight());
+			}
+		}
+	}
+}
+
+// ==========================================
+// MADE BY FORRIXXX
+// ==========================================
